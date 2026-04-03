@@ -1,6 +1,6 @@
 # RAP Builder Overview
 
-The `relsvr-rap` CLI builds Relativity Application Package (RAP) files from your application schema, resource files, assemblies, and custom pages. As part of the build process, the CLI will also perform certain validation checks on the RAP, such as whether assemblies contained with the RAP reference the expected version of Relativity SDKs for a given Relativity Server release. Starting with Relativity Server 2026, RAPs that are uploaded to a Relativity Server will display warning if they do not pass RAP Builder's validations, or were built without using RAP Builder.
+The `relsvr-rap` CLI builds Relativity Application Package (RAP) files from your application schema, resource files, assemblies, and custom pages. As part of the build process, the CLI will also perform certain validation checks on the RAP, such as whether assemblies contained within the RAP reference the expected version of Relativity SDKs for a given Relativity Server release. Starting with Relativity Server 2026, RAPs that are uploaded to a Relativity Server will display a warning if they do not pass RAP Builder's validations, or were built without using RAP Builder.
 
 ## Command Syntax
 
@@ -21,7 +21,7 @@ relsvr-rap build --source <path> --input <file> --version <version> --relativity
 | --log-level | --ll | No | String | Logging verbosity. Typical values: `Debug`, `Information`, `Warning`, `Error`, `Fatal`. |
 
 ## Input Parameter
-The `--input` parameter expects an XML file with a particular structure. An example of this file is provided below
+The `--input` parameter expects an XML file with a particular structure. An example of this file is provided below.
 
 ```xml
 <BuildTools>
@@ -62,7 +62,7 @@ The easiest way to create `application.xml` is exporting the application schema 
 | Error | Cause | Solution |
 |-------|-------|----------|
 | `relsvr-rap` is not recognized | Tool not installed or not on `PATH` | Install the tool and ensure your shell can resolve `relsvr-rap` |
-| Source directory does not exist | Invalid source` path | Verify the path exists and is readable |
+| Source directory does not exist | Invalid `--source` path | Verify the path exists and is readable |
 | Project input file does not exist | Invalid `--input` path | Ensure `DevelopmentScripts\build.xml` exists at the specified location |
 | Assembly not found in schema | `build.xml` and `application.xml` are out of sync | Add/update the assembly entry in `application.xml` |
 | Custom page GUID mismatch | GUID differs between files | Ensure the same GUID is used in both files |
