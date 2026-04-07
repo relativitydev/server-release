@@ -91,4 +91,4 @@ The easiest way to create `application.xml` is exporting the application schema 
 
 ## Further Reading
 
-Any example Relativity Application Package that uses RAP Builder can be found [here](https://github.com/relativitydev/server-sample-rap).
+An example Relativity Application Package that uses RAP Builder can be found [here](https://github.com/relativitydev/server-sample-rap).
