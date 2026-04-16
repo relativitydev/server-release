@@ -62,6 +62,93 @@ The `application.xml` schema must stay aligned with `build.xml`.
 
 The easiest way to create `application.xml` is exporting the application schema from Relativity and then validating that it matches your build inputs.
 
+## Example Command
+
+```powershell
+relsvr-rap.exe build  --source "C:\Projects\MyRelativityApp" `
+  --input "DevelopmentScripts\build.xml" `
+  --version "1.5.0.0" `
+  --relativity-server-release 2025 `
+  --warnings-as-errors false `
+  --log-file "Artifacts\Logs\rapbuild.log" `
+  --log-level Information
+```
+
+## Example Output for RAP
+
+Example output for a RAP that passes validation:
+```
+  ____       _      ____    ____            _   _       _               
+ |  _ \     / \    |  _ \  | __ )   _   _  (_) | |   __| |   ___   _ __ 
+ | |_) |   / _ \   | |_) | |  _ \  | | | | | | | |  / _` |  / _ \ | '__|
+ |  _ <   / ___ \  |  __/  | |_) | | |_| | | | | | | (_| | |  __/ | |   
+ |_| \_\ /_/   \_\ |_|     |____/   \__,_| |_| |_|  \__,_|  \___| |_|   
+                                                                        
+[12:58:08 RAPBuilder] [Information] relsvr-rap version: 4.0.6.0
+[12:58:08 RAPBuilder] [Information] Loading SDK dependencies...
+[12:58:08 RAPBuilder] [Information] Parameters passed:
+[12:58:08 RAPBuilder] [Information] Source directory is C:\s\rep\server-sample-rap
+[12:58:08 RAPBuilder] [Information] Input file path is DevelopmentScripts\build.xml
+[12:58:08 RAPBuilder] [Information] RAP Version: 1.0.0.0
+[12:58:08 RAPBuilder] [Information] Target Relativity Release is 2024
+[12:58:08 RAPBuilder] [Information] Reading input file DevelopmentScripts\build.xml
+[12:58:08 RAPBuilder] [Information] Validating RAPs...
+[12:58:08 RAPBuilder] [Information] Building RAPs...
+[12:58:08 RAPBuilder] [Information] Ensuring all assemblies exist
+[12:58:08 RAPBuilder] [Information] Hashing assemblies
+[12:58:08 RAPBuilder] [Information] Ensuring all resource files exist
+[12:58:08 RAPBuilder] [Information] Moving resource files to destination folder
+[12:58:08 RAPBuilder] [Information] Ensuring all custom pages exist
+[12:58:08 RAPBuilder] [Information] Hashing custom pages
+[12:58:08 RAPBuilder] [Information] Validating all assemblies
+[12:58:08 RAPBuilder] [Information] SdkCompatibilityResult: Total files validated: 22
+[12:58:08 RAPBuilder] [Information] SdkCompatibilityResult: Total successful validations: 22
+[12:58:08 RAPBuilder] [Information] SdkCompatibilityResult: Total failed validations: 0
+[12:58:08 RAPBuilder] [Information] Creating RAP file
+[12:58:08 RAPBuilder] [Information] Successfully created RAP file SampleRap.rap at C:\s\rep\server-sample-rap\Artifacts\SampleRap.rap
+[12:58:08 RAPBuilder] [Information] Complete!
+```
+
+Example output for a RAP that fails SDK validation:
+```
+  ____       _      ____    ____            _   _       _               
+ |  _ \     / \    |  _ \  | __ )   _   _  (_) | |   __| |   ___   _ __ 
+ | |_) |   / _ \   | |_) | |  _ \  | | | | | | | |  / _` |  / _ \ | '__|
+ |  _ <   / ___ \  |  __/  | |_) | | |_| | | | | | | (_| | |  __/ | |   
+ |_| \_\ /_/   \_\ |_|     |____/   \__,_| |_| |_|  \__,_|  \___| |_|   
+                                                                        
+[13:07:04 RAPBuilder] [Information] relsvr-rap version: 4.0.6.0
+[13:07:04 RAPBuilder] [Information] Loading SDK dependencies...
+[13:07:04 RAPBuilder] [Information] Parameters passed:
+[13:07:04 RAPBuilder] [Information] Source directory is C:\s\rep\assets\sdktesting
+[13:07:04 RAPBuilder] [Information] Input file path is C:\s\rep\assets\sdktesting\DevelopmentScripts\build.xml
+[13:07:04 RAPBuilder] [Information] RAP Version: 1.0.0.0
+[13:07:04 RAPBuilder] [Information] Target Relativity Release is 2026
+[13:07:04 RAPBuilder] [Information] Reading input file C:\s\rep\assets\sdktesting\DevelopmentScripts\build.xml
+[13:07:04 RAPBuilder] [Information] Validating RAPs...
+[13:07:04 RAPBuilder] [Information] Building RAPs...
+[13:07:04 RAPBuilder] [Information] Ensuring all assemblies exist
+[13:07:04 RAPBuilder] [Information] Hashing assemblies
+[13:07:04 RAPBuilder] [Information] Ensuring all resource files exist
+[13:07:04 RAPBuilder] [Information] Moving resource files to destination folder
+[13:07:04 RAPBuilder] [Information] Ensuring all custom pages exist
+[13:07:04 RAPBuilder] [Information] Hashing custom pages
+[13:07:04 RAPBuilder] [Information] Validating all assemblies
+[13:07:04 RAPBuilder] [Fatal] SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: kCura.Agent, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Fatal] SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: Relativity.API, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Fatal] SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: kCura.Agent, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Fatal] SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: Relativity.API, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Information] SdkCompatibilityResult: Total files validated: 2
+[13:07:04 RAPBuilder] [Information] SdkCompatibilityResult: Total successful validations: 0
+[13:07:04 RAPBuilder] [Information] SdkCompatibilityResult: Total failed validations: 2
+[13:07:04 RAPBuilder] [Information] Validation errors found: 4
+[13:07:04 RAPBuilder] [Error] ERROR SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: kCura.Agent, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Error] ERROR SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: Relativity.API, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Error] ERROR SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: kCura.Agent, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Error] ERROR SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: Relativity.API, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
+[13:07:04 RAPBuilder] [Error] One or more assemblies had validation errors.
+```
+
 
 ## Common Errors and Solutions
 
