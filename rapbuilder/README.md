@@ -4,14 +4,26 @@ The `relsvr-rap` CLI builds Relativity Application Package (RAP) files from your
 
 ## Installation
 
-1. Find and download the latest `rapbuilder` [release from GitHub](https://github.com/relativitydev/server-release/releases).
-2. Extract the contents of the zip file somewhere on your local computer.
-3. Copy `relsvr-rap.exe` to a directory that is included in your `%PATH%` environment variable, or [update the environment variable](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/path) to include the folder that contains `relsvr-rap.exe`.
+1. Download the latest `Relativity.Server.RAPTool` .nupkg file from the [release from GitHub](https://github.com/relativitydev/server-release/releases).
+2. Run the following command, replacing the `--add-source` value with the folder containing the .nupkg (.NET 10 SDK required):
+   ```text
+   dotnet tool install --global Relativity.Server.RAPTool --add-source C:\path\to\nupkg-folder
+   ```
+
+## Upgrading
+
+**Upgrading from the zip download** Earlier versions were installed by copying `relsvr-rap.exe` to a folder on your `%PATH%`. Delete that copy, or remove its folder from `%PATH%`, before installing the .NET tool. Otherwise the old `relsvr-rap.exe` may run instead of the new one. Run `relsvr-rap --version` to confirm which version you are running.
+
+**Upgrading from .nupkg**
+Run the following command after downloading the latest .nupkg file:
+   ```text
+   dotnet tool update --global Relativity.Server.RAPTool --add-source C:\path\to\nupkg-folder
+   ```
 
 ## Command Syntax
 
 ```text
-relsvr-rap.exe build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--log-file <path>] [--log-level <level>]
+relsvr-rap build --source <path> --input <file> --version <version> --relativity-server-release <year> [--warnings-as-errors <true|false>] [--target-framework-exemptions <file>] [--log-file <path>] [--log-level <level>]
 ```
 
 ## Parameters
@@ -21,8 +33,9 @@ relsvr-rap.exe build --source <path> --input <file> --version <version> --relati
 | --source | -s |Yes | String | Repository root for the RAP build. Paths inside the input XML are resolved from this directory. |
 | --input | -i | Yes | String | Path to the RAP build XML (for example, `DevelopmentScripts\build.xml`). Can be absolute or relative to --source. |
 | --version | -v | Yes | String | RAP package version (for example, `1.0.0.0`). |
-| --relativity-server-release | -r | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`). |
-| --warnings-as-errors | -w | No | Boolean | Treat warnings as build failures when set to `true`. |
+| --relativity-server-release | -r | Yes | Integer | Target Relativity Server release year (for example, `2024`, `2025`, `2026`). |
+| --warnings-as-errors | -w | No | Boolean | Treat warnings as build failures. Set to `false` to allow warnings. Relativity Server will consider RAPs built with warnings Not Compliant.|
+| `--target-framework-exemptions` | | No | String | Path to a text file listing assembly filenames (one per line) to exempt from the .NET Framework 4.8.1 check for Server 2026 and later. |
 | --log-file | -l | No | String | File path for build logs (for example, `Artifacts\Logs\rapbuild.log`). |
 | --log-level | --ll | No | String | Logging verbosity. Typical values: `Debug`, `Information`, `Warning`, `Error`, `Fatal`. |
 
@@ -62,13 +75,28 @@ The `application.xml` schema must stay aligned with `build.xml`.
 
 The easiest way to create `application.xml` is exporting the application schema from Relativity and then validating that it matches your build inputs.
 
+## Target Framework Exemptions Parameter
+The `--target-framework-exemptions` parameter is used when a third-party assembly in your RAP cannot target .NET Framework 4.8.1 and you cannot replace it yet.
+The exemptions file is plain text:
+
+- One assembly file name per line (for example Legacy.Vendor.dll).
+- Matching is by file name only, ignores case, and applies wherever the assembly sits in the RAP.
+- Blank lines and lines starting with # are ignored.
+
+### Example Exemption File
+```text
+# Vendor DLLs we cannot retarget yet
+Legacy.Vendor.dll
+Old.Reporting.Library.dll
+```
+
 ## Example Command
 
 ```powershell
-relsvr-rap.exe build  --source "C:\Projects\MyRelativityApp" `
+relsvr-rap build  --source "C:\Projects\MyRelativityApp" `
   --input "DevelopmentScripts\build.xml" `
   --version "1.5.0.0" `
-  --relativity-server-release 2025 `
+  --relativity-server-release 2026 `
   --warnings-as-errors false `
   --log-file "Artifacts\Logs\rapbuild.log" `
   --log-level Information
@@ -148,7 +176,6 @@ Example output for a RAP that fails SDK validation:
 [13:07:04 RAPBuilder] [Error] ERROR SDKTesting.dll - Has a reference to an SDK version that is unsupported (SDK name: Relativity.API, version found: 5000.0.2.0, version required: 5001.1.1.0). Fix: install/update to 5001.1.1.0.
 [13:07:04 RAPBuilder] [Error] One or more assemblies had validation errors.
 ```
-
 
 ## Common Errors and Solutions
 
